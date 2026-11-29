@@ -41,17 +41,7 @@
     overflow: hidden;
     margin-bottom: 0;
   }
-  /* Angled orange triangle watermark */
-  .site-header::before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0;
-    width: 200px; height: 100%;
-    background: var(--orange);
-    clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%);
-    opacity: .15;
-    pointer-events: none;
-  }
+  .site-header::before { display: none; }
   .site-header .hdr-pill {
     font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
     background: var(--orange); color: #fff;
@@ -1208,11 +1198,6 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="submit-area">
-      <div class="submit-title">🏭 Ready to submit your Fixed Plant request?</div>
-
     </div>
 
   </div><!-- /form-fixed -->
