@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Axil — New Equipment Request</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" />
 <style>
   :root {
-    --navy: #1b3a5c;
-    --navy-dark: #122840;
-    --navy-light: #2d5a8e;
-    --orange: #e8640a;
-    --green: #2e7d32;
-    --green-light: #e8f5e9;
-    --red: #c62828;
+    --navy: #37405c;
+    --navy-dark: #23293b;
+    --navy-light: #4a5470;
+    --orange: #ee1c25;
+    --green: #5bb570;
+    --green-light: #eaf6ec;
+    --red: #ee1c25;
     --grey-bg: #f4f6f9;
     --grey-border: #d0d7e2;
     --grey-text: #5a6478;
@@ -24,7 +24,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Inter', system-ui, 'Segoe UI', sans-serif;
+    font-family: 'Barlow', system-ui, 'Segoe UI', sans-serif;
     background: var(--grey-bg);
     color: #1a2535;
     min-height: 100vh;
@@ -60,9 +60,9 @@
     position: relative;
   }
   .site-header h1 {
-    font-family: 'DM Serif Display', Georgia, serif;
-    font-size: clamp(20px, 3.5vw, 28px);
-    font-weight: 400;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: clamp(18px, 3.5vw, 26px);
+    font-weight: 600;
     line-height: 1.2;
     color: #fff;
     position: relative;
@@ -166,7 +166,7 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 14px; font-weight: 800; flex-shrink: 0;
   }
-  .section-title { font-size: 16px; font-weight: 700; flex: 1; }
+  .section-title { font-size: 16px; font-weight: 700; flex: 1; font-family: 'Poppins', system-ui, sans-serif; }
   .section-badge {
     background: rgba(255,255,255,0.15);
     border-radius: 20px;
@@ -345,7 +345,7 @@
     padding: 24px; box-shadow: var(--card-shadow);
     text-align: center; margin-top: 28px;
   }
-  .submit-area .submit-title { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .submit-area .submit-title { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 6px; font-family: 'Poppins', system-ui, sans-serif; }
   .submit-area .submit-sub { font-size: 13px; color: var(--grey-text); margin-bottom: 20px; }
 
   .btn-primary {
@@ -420,7 +420,7 @@
     margin-bottom: 24px; padding-bottom: 16px;
     border-bottom: 2px solid var(--grey-border);
   }
-  .modal-header h2 { font-size: 20px; color: var(--navy); }
+  .modal-header h2 { font-size: 20px; color: var(--navy); font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; }
   .modal-close {
     background: none; border: none; font-size: 24px;
     cursor: pointer; color: var(--grey-text); line-height: 1;
@@ -461,7 +461,7 @@
     body > * { display: none !important; }
     #print-container { display: block !important; }
     body { background: white !important; }
-    .summary-section-heading { background: #1b3a5c !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .summary-section-heading { background: #37405c !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .summary-section h3 { background: #f4f6f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
   #print-container {
@@ -478,7 +478,7 @@
 <noscript>
   <div style="
     position:fixed;top:0;left:0;right:0;bottom:0;
-    background:#1b3a5c;color:white;
+    background:#37405c;color:white;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;padding:32px;
     font-family:system-ui,-apple-system,sans-serif;
@@ -504,9 +504,9 @@
 </noscript>
 
 <header class="site-header">
-  <div class="hdr-pill">Axil Integrated Services</div>
+  <img src="data:image/jpeg;base64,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" alt="Axil Integrated Services" style="height:48px;mix-blend-mode:screen;margin-bottom:10px;display:block;" />
   <h1>New Equipment Request</h1>
-  <div class="hdr-sub">Step 1 of 2 — Initial Requirements &nbsp;·&nbsp; Complete all sections then generate your summary for the SOS &nbsp;·&nbsp; <span id="version-badge">v1.0</span></div>
+  <div class="hdr-sub">Complete all sections then generate your summary for the SOS &nbsp;·&nbsp; <span id="version-badge">v1.0</span></div>
 </header>
 
 <div class="notice-bar" style="margin:16px 0 0;">
@@ -554,7 +554,18 @@
       </div>
       <div class="field">
         <label class="field-label">Your Name (BDM / CM) <span class="req-star">*</span></label>
-        <input type="text" id="cust-bdm" placeholder="Your full name" oninput="updateProgress()" />
+        <!-- ⚙️ UPDATE THIS LIST when staff join or leave -->
+        <select id="cust-bdm" onchange="updateProgress()" style="width:100%;padding:10px 12px;border:1.5px solid var(--grey-border);border-radius:8px;font-size:14px;font-family:'Barlow',sans-serif;color:#1a2535;background:white;">
+          <option value="">— Select your name —</option>
+          <option>Alex Johnson</option>
+          <option>Chris Patel</option>
+          <option>Emma Williams</option>
+          <option>James Carter</option>
+          <option>Laura Mitchell</option>
+          <option>Mark Thompson</option>
+          <option>Rachel Davies</option>
+          <option>Sam Griffiths</option>
+        </select>
       </div>
     </div>
   </div>
@@ -2179,17 +2190,17 @@ function buildSummaryHTML(src, custName, dateStr) {
 <title>Equipment Request — ${custName}</title>
 <style>
   body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:0;background:#f4f6f9;color:#1a1a1a;}
-  .header{background:#1b3a5c;color:white;padding:20px 28px;}
+  .header{background:#37405c;color:white;padding:20px 28px;}
   .header h1{margin:0 0 4px;font-size:20px;}
   .header p{margin:0;opacity:.75;font-size:13px;}
   .content{max-width:800px;margin:24px auto;padding:0 16px 48px;}
-  .summary-section-heading{background:#1b3a5c;color:white;padding:9px 16px;margin:20px 0 0;font-weight:700;font-size:14px;border-radius:6px 6px 0 0;}
+  .summary-section-heading{background:#37405c;color:white;padding:9px 16px;margin:20px 0 0;font-weight:700;font-size:14px;border-radius:6px 6px 0 0;}
   .summary-section{background:white;border:1px solid #dde1e7;border-top:none;border-radius:0 0 6px 6px;overflow:hidden;margin-bottom:4px;}
   .summary-section h3{background:#f4f6f9;padding:8px 14px;margin:0;font-size:13px;border-bottom:1px solid #dde1e7;}
   table{width:100%;border-collapse:collapse;font-size:13px;}
   td{padding:7px 14px;border-bottom:1px solid #f0f2f5;vertical-align:top;}
   td:first-child{font-weight:600;color:#374151;width:40%;background:#fafbfc;}
-  .print-btn{display:block;margin:24px auto 0;padding:12px 32px;background:#e8640a;color:white;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;}
+  .print-btn{display:block;margin:24px auto 0;padding:12px 32px;background:#ee1c25;color:white;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;}
   @media print{.print-btn{display:none;}}
 </style>
 </head><body>
