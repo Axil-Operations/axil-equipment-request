@@ -381,6 +381,16 @@
   }
   .btn-teams:hover { background: #444791; }
   .btn-teams:disabled { background: #9999cc; cursor: not-allowed; }
+  .btn-notion {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 13px 24px;
+    background: #000; color: white;
+    border: none; border-radius: 8px;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-notion:hover { background: #222; }
+  .btn-notion:disabled { background: #666; cursor: not-allowed; }
 
   /* ── MODAL ── */
   .modal-overlay {
@@ -1650,6 +1660,13 @@
         </button>
         <div id="teams-status" style="margin-top:8px;font-size:12px;text-align:center;min-height:18px;"></div>
       </div>
+      <!-- Notion save button — always visible -->
+      <div id="notion-save-wrap" style="margin-top:12px;">
+        <button class="btn-notion" id="notion-btn" onclick="saveToNotion()">
+          📋 Save to Notion Pipeline
+        </button>
+        <div id="notion-status" style="margin-top:8px;font-size:12px;text-align:center;min-height:18px;"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -2120,6 +2137,63 @@ document.addEventListener('DOMContentLoaded', function() {
     if (wrap) wrap.style.display = 'block';
   }
 });
+
+async function saveToNotion() {
+  const btn = document.getElementById('notion-btn');
+  const status = document.getElementById('notion-status');
+  btn.disabled = true;
+  status.style.color = '#5a6478';
+  status.textContent = 'Saving to Notion…';
+
+  const clientSite = (document.getElementById('cust-name')?.value || '').trim();
+  const requestedBy = (document.getElementById('cust-bdm')?.value || '').trim();
+  const notes = (document.getElementById('cust-special')?.value || '').trim();
+
+  // Detect which equipment detail panels are visible (user selected them)
+  const equipmentMap = {
+    'fp-compactor-fields': 'Compactor',
+    'fp-vbaler-fields':    'Vertical Baler',
+    'fp-hbaler-fields':    'Horizontal Baler',
+    'fp-roll-fields':      'Roll Packer',
+    'fp-auto-fields':      'Fully Auto Baler',
+    'fp-wood-fields':      'Wood Compactor',
+    'fp-porta-fields':     'Porta Packer',
+    'mp-flt-fields':       'Forklift',
+    'mp-ev-fields':        'Electric Vehicle',
+    'mp-skip-fields':      'Tipper Skip',
+  };
+  const equipmentTypes = [];
+  for (const [id, name] of Object.entries(equipmentMap)) {
+    const el = document.getElementById(id);
+    if (el && el.offsetParent !== null) equipmentTypes.push(name);
+  }
+  // Also capture any "other" items ticked via check-opt buttons
+  document.querySelectorAll('.check-opt.selected').forEach(el => {
+    const label = el.textContent.trim();
+    if (label && !equipmentTypes.includes(label)) equipmentTypes.push(label);
+  });
+
+  try {
+    const res = await fetch('https://axil-notion-bridge.jason-chapman.workers.dev/equipment-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ clientSite, requestedBy, equipmentTypes, notes }),
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      status.style.color = '#2e7d32';
+      status.textContent = '✓ Saved to Notion pipeline!';
+    } else {
+      status.style.color = '#c62828';
+      status.textContent = '✗ ' + (data.error || 'Error saving to Notion');
+      btn.disabled = false;
+    }
+  } catch (err) {
+    status.style.color = '#c62828';
+    status.textContent = '✗ Network error — please try again';
+    btn.disabled = false;
+  }
+}
 
 function saveToTeams() {
   const src = document.getElementById('modal-body');
